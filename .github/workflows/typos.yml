@@ -1,5 +1,8 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Checks every file for misspellings with typos. Runs on every push and pull
+# request with no path filter, because a typo can appear in any file.
 ---
 name: typos
 'on':

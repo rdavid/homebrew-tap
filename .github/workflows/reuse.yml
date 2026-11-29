@@ -1,5 +1,9 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Checks that every file carries copyright and license information, as the
+# REUSE specification requires. REUSE.toml covers the files that cannot hold
+# a header.
 ---
 name: reuse
 'on':

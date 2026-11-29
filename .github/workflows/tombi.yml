@@ -31,6 +31,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: tombi-toml/setup-tombi@v1.11.3
+        with:
+          version: 1.11.3
       - run: |
           tombi lint --error-on-warnings
           tombi format --check

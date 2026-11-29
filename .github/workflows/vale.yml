@@ -1,5 +1,9 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
+#
+# Lints the prose of README.adoc with Vale. Installs Asciidoctor first,
+# because Vale needs it to parse AsciiDoc. A pull request annotates only the
+# added lines. A push to master checks the whole file.
 ---
 name: vale
 'on':
