@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Configures the lychee link checker. Caches results for a day, but never a
+# rate limit or a server error, so a transient failure is checked again on
+# the next run. Waits ten seconds between retries, because a quick retry
+# often hits the same brief outage.
+cache = true
+cache_exclude_status = "429, 500.."
+max_cache_age = "1d"
+max_retries = 3
+retry_wait_time = 10
