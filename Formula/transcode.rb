@@ -60,6 +60,7 @@ class Transcode < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/transcode --version")
-    assert_match "transcode-video", shell_output("#{bin}/transcode-video --help")
+    assert_match "transcode-video",
+                 shell_output("#{bin}/transcode-video --help")
   end
 end

@@ -40,7 +40,8 @@ class Goredo < Formula
     end
   end
 
-  conflicts_with "goredo", because: "both install `goredo`, `redo` and `redo-*` binaries"
+  conflicts_with "goredo",
+                 because: "both install `goredo`, `redo` and `redo-*` binaries"
   conflicts_with "redo", because: "both install `redo` and `redo-*` binaries"
 
   def install
@@ -54,7 +55,8 @@ class Goredo < Formula
     (testpath/"gore.do").write <<~EOS
       echo YOU ARE LIKELY TO BE EATEN BY A GRUE >&2
     EOS
-    assert_match "YOU ARE LIKELY TO BE EATEN BY A GRUE\n", shell_output("#{bin}/redo -no-progress gore 2>&1")
+    assert_match "YOU ARE LIKELY TO BE EATEN BY A GRUE\n",
+                 shell_output("#{bin}/redo -no-progress gore 2>&1")
 
     assert_match version.to_s, shell_output("#{bin}/goredo -version")
   end

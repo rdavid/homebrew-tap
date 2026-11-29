@@ -18,6 +18,7 @@ class Shellbase < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("sh #{bin}/base.sh --quiet --version")
+    assert_match version.to_s,
+                 shell_output("sh #{bin}/base.sh --quiet --version")
   end
 end
