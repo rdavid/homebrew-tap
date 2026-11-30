@@ -5,8 +5,9 @@
 # lychee, which reads its settings from lychee.toml. Runs on every push and
 # pull request with no path filter on purpose. A link can appear in any file.
 # The weekly schedule reports a dead link even when the repository is quiet.
-# The cache step restores the lychee cache of an earlier run, so a link
-# checked within a day skips the request.
+# The cache step restores the lychee cache of the latest run, so a link
+# checked within a day skips the request. The key is unique per run, so every
+# run saves a fresh cache.
 ---
 name: lychee
 'on':
@@ -34,7 +35,7 @@ jobs:
           persist-credentials: false
       - uses: actions/cache@v6.1.0
         with:
-          key: lychee-${{ github.sha }}
+          key: lychee-${{ github.run_id }}
           path: .lycheecache
           restore-keys: lychee-
       - uses: lycheeverse/lychee-action@v2.9.0
