@@ -2,9 +2,13 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Checks the tap with Homebrew's test-bot. Every run validates the tap syntax
-# and audits, builds, and tests the changed formulas, on pull requests and on
-# direct pushes to master alike. The setup action installs Homebrew on the
-# runner and taps this repository.
+# and audits, builds, and tests the changed formulas. On a pull request
+# test-bot detects them itself. On a push to master it would compare master
+# with itself and find none, so the push step lists the formulas added or
+# modified since the previous push and passes them explicitly. The before SHA
+# arrives through an environment variable, which keeps the step free of
+# template injection. The setup action installs Homebrew on the runner and
+# taps this repository.
 ---
 name: tests
 'on':
@@ -44,4 +48,23 @@ jobs:
       - run: brew test-bot --only-cleanup-before
       - run: brew test-bot --only-setup
       - run: brew test-bot --only-tap-syntax
-      - run: brew test-bot --only-formulae
+      - if: github.event_name == 'pull_request'
+        run: brew test-bot --only-formulae
+      - if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          tap=$(brew --repository rdavid/tap)
+          git -C "$tap" fetch --quiet origin "$BEFORE"
+          lst=$(
+            git -C "$tap" diff --diff-filter=AM --name-only \
+              "$BEFORE" "$GITHUB_SHA" -- Formula |
+              sed -n 's|^Formula/\(.*\)\.rb$|rdavid/tap/\1|p' |
+              tr '\n' , |
+              sed 's/,$//'
+          )
+          if [ -z "$lst" ]; then
+            echo No changed formulas.
+          else
+            brew test-bot --only-formulae --testing-formulae="$lst"
+          fi
