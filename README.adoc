@@ -102,27 +102,29 @@ brew upgrade <formula>
 
 |{url-goredo}[goredo]
 |`2.11.0`
-|Go implementation of djb's redo build system.
+|Go implementation of Daniel J. Bernstein's redo build system
 
 |{url-pls}[pls]
 |`1.0.6`
-|Dependency tree printer for npm packages.
+|Prints the full dependency tree of any npm package
 
 |{url-renamr}[renamr]
 |`1.0.17`
-|File and directory name normalizer to lowercase, digits, and hyphens.
+|Normalizes file and directory names to lowercase letters, digits, and
+hyphens
 
 |{url-shellbase}[shellbase]
 |`0.9.20261111`
-|Unix shell framework for logging, validation, and signal handling.
+|Unix shell framework for logging, validation, signal handling, garbage
+collection, and concurrent instances
 
 |{url-toolbox}[toolbox]
 |`0.9.20261111`
-|Unix shell utilities for backups, media, and networking.
+|Unix shell utilities for backups, media, networking, and everyday tasks
 
 |{url-transcode}[transcode]
 |`1.0.7`
-|Batch video transcoder and inspector.
+|Transcodes, inspects, and converts videos
 |===
 
 == License

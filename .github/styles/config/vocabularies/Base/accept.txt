@@ -1,4 +1,3 @@
-djb's
 goredo
 Homebrew
 pls
@@ -8,4 +7,4 @@ rubocop
 shellbase
 toolbox
 transcode
-transcoder
+Transcodes
