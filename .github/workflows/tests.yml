@@ -2,12 +2,15 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Checks the tap with Homebrew's test-bot. Every run validates the tap syntax
-# and audits, builds, and tests the changed formulas. On a pull request
-# test-bot detects them itself. On a push to master it would compare master
-# with itself and find none, so the push step lists the formulas added or
-# modified since the previous push and passes them explicitly. The before SHA
-# arrives through an environment variable, which keeps the step free of
-# template injection. The setup action installs Homebrew on the runner and
+# and audits, builds, and tests the changed formulas. The last step lists the
+# formulas added or modified since the pull request base or the previous push,
+# because on a push to master test-bot would compare master with itself and
+# find none. It also lists their dependencies from this tap, since the tap
+# publishes no bottles and test-bot skips a formula whose dependency is
+# neither bottled nor built earlier in the same run. Placed first in the run
+# order by test-bot, such a dependency is built before its dependents. The
+# base SHA arrives through an environment variable, which keeps the step free
+# of template injection. The setup action installs Homebrew on the runner and
 # taps this repository.
 ---
 name: tests
@@ -48,23 +51,49 @@ jobs:
       - run: brew test-bot --only-cleanup-before
       - run: brew test-bot --only-setup
       - run: brew test-bot --only-tap-syntax
-      - if: github.event_name == 'pull_request'
-        run: brew test-bot --only-formulae
-      - if: github.event_name == 'push'
+      - if: github.event_name != 'workflow_dispatch'
         env:
-          BEFORE: ${{ github.event.before }}
+          BASE: >-
+            ${{ github.event.pull_request.base.sha || github.event.before }}
+          HOMEBREW_NO_ENV_HINTS: 1
         run: |
           tap=$(brew --repository rdavid/tap)
-          git -C "$tap" fetch --quiet origin "$BEFORE"
-          lst=$(
-            git -C "$tap" diff --diff-filter=AM --name-only \
-              "$BEFORE" "$GITHUB_SHA" -- Formula |
-              sed -n 's|^Formula/\(.*\)\.rb$|rdavid/tap/\1|p' |
+          git -C "$tap" fetch --quiet origin "$BASE"
+          # Lists the formulas changed since the base, filtered by the git
+          # diff status in $1.
+          chg() {
+            git -C "$tap" diff \
+              --diff-filter="$1" \
+              --name-only \
+              "$BASE" \
+              HEAD \
+              -- \
+              Formula |
+              sed -n 's|^Formula/\(.*\)\.rb$|rdavid/tap/\1|p'
+          }
+          # Joins the input lines into a sorted, unique, comma-separated list.
+          csv() {
+            sort -u |
               tr '\n' , |
               sed 's/,$//'
+          }
+          add=$(chg A | csv)
+          lst=$(
+            for f in $(chg AM); do
+              echo "$f"
+              brew deps \
+                --full-name \
+                --include-build \
+                --include-test \
+                "$f" |
+                sed -n '/^rdavid\/tap\//p'
+            done | csv
           )
           if [ -z "$lst" ]; then
             echo No changed formulas.
           else
-            brew test-bot --only-formulae --testing-formulae="$lst"
+            brew test-bot \
+              --added-formulae="$add" \
+              --only-formulae \
+              --testing-formulae="$lst"
           fi
