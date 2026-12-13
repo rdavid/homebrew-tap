@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Ignores build output, editor files, the lychee cache, and the Vale style
+# packages, which the vale workflow downloads.
 .bundle/
 .DS_Store
 .idea/

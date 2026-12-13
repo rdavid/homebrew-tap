@@ -8,8 +8,6 @@ version = 1
 [[annotations]]
 path = [
 	".github/styles/**",
-	".gitignore",
-	".vale.ini",
 	"README.adoc",
 ]
 precedence = "override"
