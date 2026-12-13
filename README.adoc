@@ -125,7 +125,7 @@ collection, and concurrent instances
 
 |{url-toolbox}[toolbox]
 |`0.9.20261111`
-|Unix shell utilities for backups, media, networking, and everyday tasks
+|Unix shell utilities for backups, media, networking, and daily tasks
 
 |{url-transcode}[transcode]
 |`1.0.7`
