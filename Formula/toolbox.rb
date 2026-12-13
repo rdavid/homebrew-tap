@@ -5,7 +5,7 @@
 
 # Installs a selection of the toolbox shell scripts.
 class Toolbox < Formula
-  desc "Unix shell utilities for backups, media, networking, and everyday tasks"
+  desc "Unix shell utilities for backups, media, networking, and daily tasks"
   homepage "https://rdavid.github.io/toolbox/"
   url "https://github.com/rdavid/toolbox/" \
       "archive/refs/tags/v0.9.20261111.tar.gz"

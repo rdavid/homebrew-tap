@@ -1,3 +1,8 @@
+// SPDX-FileCopyrightText: 2026 David Rabkin
+// SPDX-License-Identifier: 0BSD
+//
+// Describes the Homebrew tap and its formulas. The pages workflow also builds
+// it into the GitHub Pages site.
 // Settings:
 :toc: macro
 :!toc-title:
