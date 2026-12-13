@@ -20,23 +20,23 @@ class Goredo < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/rdavid/goredoer/releases/download/v0.9.20261111/goredo-2.11.0-darwin-arm64.tar.gz"
-      sha256 "f76b2258f795c700ffc2d3f2271af8c84508da9948ffef2d74f1e4ceb0a2df26"
+      url "https://github.com/rdavid/goredoer/releases/download/v0.9.20261212/goredo-2.11.0-darwin-arm64.tar.gz"
+      sha256 "b94592ce6b85bd74cb92911b6b8a52abfdec401bf5a04a518da450a82f9d21f4"
     end
     on_intel do
-      url "https://github.com/rdavid/goredoer/releases/download/v0.9.20261111/goredo-2.11.0-darwin-amd64.tar.gz"
-      sha256 "aed8a63558d1f706c58158dd4403ccaf3075ad7439b45c19d9aa1461aa2851d2"
+      url "https://github.com/rdavid/goredoer/releases/download/v0.9.20261212/goredo-2.11.0-darwin-amd64.tar.gz"
+      sha256 "e8ab03795f752da253887339be48ab1b97f2b3dfa272546c594f31237c7c8324"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/rdavid/goredoer/releases/download/v0.9.20261111/goredo-2.11.0-linux-arm64.tar.gz"
-      sha256 "fa3a2cab2af7c6b5fa9d1cdaced6048a7c69c70d63810bb1a3c7914fea02fc5e"
+      url "https://github.com/rdavid/goredoer/releases/download/v0.9.20261212/goredo-2.11.0-linux-arm64.tar.gz"
+      sha256 "2770d6ab3ea15dc42fd63ed105ca9da3e8a16129322ee8542a1aaefda6c3b04e"
     end
     on_intel do
-      url "https://github.com/rdavid/goredoer/releases/download/v0.9.20261111/goredo-2.11.0-linux-amd64.tar.gz"
-      sha256 "7375e35413a931a91bfc12f985b459a4f149930c5c2998dd4840a596d483e428"
+      url "https://github.com/rdavid/goredoer/releases/download/v0.9.20261212/goredo-2.11.0-linux-amd64.tar.gz"
+      sha256 "a1d15c2bac794bbad71cc4645b18f8c7a4b862985c59dd820aa139f63cf4b7a9"
     end
   end
 

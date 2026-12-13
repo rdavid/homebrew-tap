@@ -29,8 +29,8 @@ class Renamr < Formula
   end
 
   resource "terminal-table" do
-    url "https://rubygems.org/downloads/terminal-table-4.0.0.gem"
-    sha256 "f504793203f8251b2ea7c7068333053f0beeea26093ec9962e62ea79f94301d2"
+    url "https://rubygems.org/downloads/terminal-table-4.1.0.gem"
+    sha256 "420b206116f1c8c68719814100ed760c57c61e12ae250f973a904b55f45c3266"
   end
 
   resource "unicode-display_width" do
