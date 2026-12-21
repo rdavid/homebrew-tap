@@ -7,8 +7,8 @@
 class Renamr < Formula
   desc "Normalizes file and directory names to lowercase, digits, and hyphens"
   homepage "https://rdavid.github.io/renamr/"
-  url "https://rubygems.org/downloads/renamr-1.0.17.gem"
-  sha256 "6d495bfbf55e802b07aa26c3aa9a8cd25237614ad3ffdb4d9b500b52f15d8a2a"
+  url "https://rubygems.org/downloads/renamr-1.0.18.gem"
+  sha256 "6c9f83218da4355578f9b5418fc15de03f7d86bbdc52bc48d84678d5be1147d9"
   license "0BSD"
 
   depends_on "ruby"
