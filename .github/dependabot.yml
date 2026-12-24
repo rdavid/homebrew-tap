@@ -2,7 +2,10 @@
 # SPDX-License-Identifier: 0BSD
 #
 # Configures Dependabot to update the pinned actions once a day. A cooldown
-# of seven days lets a new release settle before Dependabot proposes it.
+# of seven days lets a new release settle before Dependabot proposes it. The
+# ci(deps) prefix is shorter than the default build(deps), so the subject
+# stays within the 72 characters conform allows after GitHub appends the PR
+# number on merge.
 ---
 version: 2
 updates:
@@ -12,3 +15,6 @@ updates:
       interval: daily
     cooldown:
       default-days: 7
+    commit-message:
+      prefix: ci
+      include: scope
